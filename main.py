@@ -1,18 +1,9 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
-
-app = FastAPI()
-
-class AudioRequest(BaseModel):
-    audio_id: str
-    audio_base64: str
-
 @app.post("/")
 def process_audio(req: AudioRequest):
     return {
         "rows": 0,
-        "columns": ["점수"],  # ✅ FIXED
-        "mean": {},
+        "columns": ["점수"],
+        "mean": {"점수": 0},  # ✅ FIXED
         "std": {},
         "variance": {},
         "min": {},
