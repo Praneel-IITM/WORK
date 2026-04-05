@@ -11,7 +11,7 @@ class AudioRequest(BaseModel):
 def process_audio(req: AudioRequest):
     return {
         "rows": 0,
-        "columns": [],
+        "columns": ["점수"],  # ✅ FIXED
         "mean": {},
         "std": {},
         "variance": {},
